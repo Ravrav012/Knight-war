@@ -1,3 +1,5 @@
+
+
 name: Android AAB
 
 on:
@@ -21,6 +23,52 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Patch local-only dependencies
+        run: |
+          mkdir -p vendor/space-sdk
+          cat > vendor/space-sdk/package.json <<'JSON'
+          {"name":"@hatch/space-sdk","version":"0.0.0","type":"module","exports":{".":"./index.js","./client":"./client.js","./build":"./build.mjs"}}
+          JSON
+          cat > vendor/space-sdk/index.js <<'JS'
+          export const z = {};
+          export function defineAction(def) { return def; }
+          JS
+          cat > vendor/space-sdk/client.js <<'JS'
+          import { QueryClient } from "@tanstack/react-query";
+          export const spaceQueryClient = new QueryClient();
+          export function createActionClient() {
+            return new Proxy({}, { get: (_, action) => async (args) => {
+              const res = await fetch("./actions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action, args }) });
+              if (!res.ok) throw new Error("action failed: " + res.status);
+              return res.json();
+            }});
+          }
+          JS
+          cat > vendor/space-sdk/build.mjs <<'JS'
+          import tailwind from "bun-plugin-tailwind";
+          export async function buildClient() {
+            const result = await Bun.build({
+              entrypoints: ["client/index.html"],
+              outdir: "client/dist",
+              minify: true,
+              plugins: [tailwind],
+              define: { "process.env.NODE_ENV": '"production"' },
+            });
+            if (!result.success) { for (const log of result.logs) console.error(log); process.exit(1); }
+          }
+          JS
+          python3 - <<'PYEOF'
+          import json
+          d = json.load(open('package.json'))
+          d['dependencies']['@hatch/space-sdk'] = 'file:./vendor/space-sdk'
+          d['dependencies']['lucide-react'] = '0.469.0'
+          d.setdefault('devDependencies', {})['bun-plugin-tailwind'] = 'latest'
+          json.dump(d, open('package.json', 'w'), indent=2)
+          PYEOF
+          rm -f bun.lock
 
       - name: Install dependencies
         run: bun install
