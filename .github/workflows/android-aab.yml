@@ -22,8 +22,6 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: step-security/setup-android@v4
-
       - name: Install dependencies
         run: bun install
 
