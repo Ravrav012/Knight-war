@@ -1,0 +1,8 @@
+{
+  "description": "Knight Wars, a Hebrew RTL browser RPG game with character classes, quests, merchant, clans, ranking, spells and bots.",
+  "entry": "client/dist/index.html",
+  "name": "Knight Wars",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "knight-wars"
+}

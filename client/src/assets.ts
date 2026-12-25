@@ -1,0 +1,516 @@
+import weapon1 from "./assets/items/weapon-1.png";
+import weapon2 from "./assets/items/weapon-2.png";
+import weapon3 from "./assets/items/weapon-3.png";
+import weapon4 from "./assets/items/weapon-4.png";
+import weapon5 from "./assets/items/weapon-5.png";
+import weapon6 from "./assets/items/weapon-6.png";
+import weapon7 from "./assets/items/weapon-7.png";
+import weapon8 from "./assets/items/weapon-8.png";
+import weapon9 from "./assets/items/weapon-9.png";
+import shield1 from "./assets/items/shield-1.png";
+import shield2 from "./assets/items/shield-2.png";
+import shield3 from "./assets/items/shield-3.png";
+import shield4 from "./assets/items/shield-4.png";
+import shield5 from "./assets/items/shield-5.png";
+import shield6 from "./assets/items/shield-6.png";
+import shield7 from "./assets/items/shield-7.png";
+import shield8 from "./assets/items/shield-8.png";
+import shield9 from "./assets/items/shield-9.png";
+import helmet1 from "./assets/items/helmet-1.png";
+import helmet2 from "./assets/items/helmet-2.png";
+import helmet3 from "./assets/items/helmet-3.png";
+import helmet4 from "./assets/items/helmet-4.png";
+import helmet5 from "./assets/items/helmet-5.png";
+import helmet6 from "./assets/items/helmet-6.png";
+import helmet7 from "./assets/items/helmet-7.png";
+import helmet8 from "./assets/items/helmet-8.png";
+import helmet9 from "./assets/items/helmet-9.png";
+import medal50 from "./assets/medals/medal-50.png";
+import medal200 from "./assets/medals/medal-200.png";
+import medal800 from "./assets/medals/medal-800.png";
+import medal2000 from "./assets/medals/medal-2000.png";
+import medal5000 from "./assets/medals/medal-5000.png";
+import medal20000 from "./assets/medals/medal-20000.png";
+import medal60000 from "./assets/medals/medal-60000.png";
+import medal200000 from "./assets/medals/medal-200000.png";
+import classWerewolf from "./assets/class-werewolf.jpg";
+import classWarrior from "./assets/class-warrior.jpg";
+import classWizard from "./assets/class-wizard.jpg";
+import classElf from "./assets/class-elf.jpg";
+import rubySword from "./assets/ruby-sword.png";
+import gameLogo from "./assets/knight-wars-logo.png";
+import authHeroes from "./assets/auth-heroes.jpg";
+import rubyBatSet from "./assets/ruby-bat-set.png";
+import iconGold from "./assets/icons/gold.png";
+import iconRubies from "./assets/icons/rubies.png";
+import iconQuestPoints from "./assets/icons/quest-points.png";
+import iconMana from "./assets/icons/mana.png";
+import iconHealth from "./assets/icons/health.png";
+import spellRoyalSpear from "./assets/icons/spell-royal-spear.png";
+import elementPlaqueFire from "./assets/icons/element-plaque-fire.png";
+import elementPlaqueIce from "./assets/icons/element-plaque-ice.png";
+import elementPlaquePoison from "./assets/icons/element-plaque-poison.png";
+import elementPlaqueLightning from "./assets/icons/element-plaque-lightning.png";
+import setMotifFire from "./assets/set-motifs/set-motif-fire.jpg";
+import setMotifIce from "./assets/set-motifs/set-motif-ice.jpg";
+import setMotifLightning from "./assets/set-motifs/set-motif-lightning.jpg";
+import setMotifPoison from "./assets/set-motifs/set-motif-poison.jpg";
+import setMotifLion from "./assets/set-motifs/set-motif-lion.jpg";
+import setMotifShadowWolf from "./assets/set-motifs/set-motif-shadow-wolf.jpg";
+import setMotifPhoenix from "./assets/set-motifs/set-motif-phoenix.jpg";
+import setMotifIceDiamond from "./assets/set-motifs/set-motif-ice-diamond.jpg";
+import weaponDagger from "./assets/items/weapon-dagger.png";
+import weaponDaggerEpic from "./assets/items/weapon-dagger-epic.png";
+import weaponSpear from "./assets/items/weapon-spear.png";
+import weaponShuriken from "./assets/items/weapon-shuriken.png";
+import weaponFlail from "./assets/items/weapon-flail.png";
+import weaponBow from "./assets/items/weapon-bow.png";
+import weaponHammer from "./assets/items/weapon-hammer.png";
+import weaponHammerEpic from "./assets/items/weapon-hammer-epic.png";
+import weaponSwordBasic from "./assets/items/weapon-sword-basic.png";
+import weaponSwordGold from "./assets/items/weapon-sword-gold.png";
+import weaponSwordDragon from "./assets/items/weapon-sword-dragon.png";
+import armorBasic from "./assets/items/armor-basic.png";
+import armorBronze from "./assets/items/armor-bronze.png";
+import armorMid from "./assets/items/armor-mid.png";
+import armorGold from "./assets/items/armor-gold.png";
+import armorShadow from "./assets/items/armor-shadow.png";
+import armorDragon from "./assets/items/armor-dragon.png";
+import glovesBasic from "./assets/items/gloves-basic.png";
+import glovesBronze from "./assets/items/gloves-bronze.png";
+import glovesMid from "./assets/items/gloves-mid.png";
+import glovesGold from "./assets/items/gloves-gold.png";
+import glovesShadow from "./assets/items/gloves-shadow.png";
+import glovesDragon from "./assets/items/gloves-dragon.png";
+import legguardsBasic from "./assets/items/legguards-basic.png";
+import legguardsBronze from "./assets/items/legguards-bronze.png";
+import legguardsMid from "./assets/items/legguards-mid.png";
+import legguardsGold from "./assets/items/legguards-gold.png";
+import legguardsShadow from "./assets/items/legguards-shadow.png";
+import legguardsDragon from "./assets/items/legguards-dragon.png";
+import shoesBasic from "./assets/items/shoes-basic.png";
+import shoesBronze from "./assets/items/shoes-bronze.png";
+import shoesMid from "./assets/items/shoes-mid.png";
+import shoesGold from "./assets/items/shoes-gold.png";
+import shoesShadow from "./assets/items/shoes-shadow.png";
+import shoesDragon from "./assets/items/shoes-dragon.png";
+import ringBasic from "./assets/items/ring-basic.png";
+import ringEmerald from "./assets/items/ring-emerald.png";
+import ringMid from "./assets/items/ring-mid.png";
+import ringAmethyst from "./assets/items/ring-amethyst.png";
+import ringDiamond from "./assets/items/ring-diamond.png";
+import ringDragon from "./assets/items/ring-dragon.png";
+import ringOpal from "./assets/items/ring-opal.png";
+import tabBase from "./assets/menu/tab-base.png";
+import tabMerchant from "./assets/menu/tab-merchant.png";
+import tabQuests from "./assets/menu/tab-quests.png";
+import tabRoyal from "./assets/menu/tab-royal.png";
+import tabClan from "./assets/menu/tab-clan.png";
+import tabSpells from "./assets/menu/tab-spells.png";
+import tabRanking from "./assets/menu/tab-ranking.png";
+import tabMessages from "./assets/menu/tab-messages.png";
+import tabHall from "./assets/menu/tab-hall.png";
+import tabGuide from "./assets/menu/tab-guide.png";
+import tabBank from "./assets/menu/tab-bank.png";
+import cardFire from "./assets/card-fire.jpg";
+import cardIce from "./assets/card-ice.jpg";
+import cardPoison from "./assets/card-poison.jpg";
+import cardLightning from "./assets/card-lightning.jpg";
+import elementFire from "./assets/icons/element-fire.png";
+import elementIce from "./assets/icons/element-ice.png";
+import elementPoison from "./assets/icons/element-poison.png";
+import elementLightning from "./assets/icons/element-lightning.png";
+import enchantAttack from "./assets/icons/enchant-attack.png";
+import enchantDefense from "./assets/icons/enchant-defense.png";
+import enchantFitness from "./assets/icons/enchant-fitness.png";
+import enchantLuck from "./assets/icons/enchant-luck.png";
+import setItem0 from "./assets/items/set-fire-sword.png";
+import setItem1 from "./assets/items/set-ice-bow.png";
+import setItem2 from "./assets/items/set-lightning-spear.png";
+import setItem3 from "./assets/items/set-poison-dagger.png";
+import setItem4 from "./assets/items/set-fire-shield.png";
+import setItem5 from "./assets/items/set-ice-pearl-armor.png";
+import setItem6 from "./assets/items/set-ice-wolf-helmet.png";
+import setItem7 from "./assets/items/set-fire-lion-ring.png";
+import setItem8 from "./assets/items/set-poison-snake-gloves.png";
+import setItem9 from "./assets/items/set-fire-bat-shoes.png";
+import setItem10 from "./assets/items/set-lightning-moon-flail.png";
+import setItem11 from "./assets/items/set-ice-shield.png";
+import setItem12 from "./assets/items/set-lightning-hammer.png";
+import setItem13 from "./assets/items/set-poison-shuriken.png";
+import setItem14 from "./assets/items/set-ice-armor.png";
+import setItem15 from "./assets/items/set-lightning-sun-helmet.png";
+import setItem16 from "./assets/items/set-fire-bat-axe.png";
+import setItem17 from "./assets/items/set-poison-snake-shield.png";
+import setItem18 from "./assets/items/set-lightning-armor.png";
+import setItem19 from "./assets/items/set-fire-sun-gloves.png";
+import setItem20 from "./assets/items/set-ice-amethyst-shoes.png";
+import setItem21 from "./assets/items/set-fire-dragon-legguards.png";
+import setItem22 from "./assets/items/set-ice-ring.png";
+import setItem23 from "./assets/items/set-fire-phoenix-helmet.png";
+import setItem24 from "./assets/items/set-ice-spear.png";
+import setItem25 from "./assets/items/set-lightning-bow.png";
+import setItem26 from "./assets/items/set-poison-skull-armor.png";
+import setItem27 from "./assets/items/set-lightning-eagle-shield.png";
+import setItem28 from "./assets/items/set-lightning-moon-dagger.png";
+import setItem29 from "./assets/items/set-lightning-copper-hammer.png";
+import setItem30 from "./assets/items/set-poison-snake-ring.png";
+import setItem31 from "./assets/items/set-fire-bat-armor.png";
+import setItem32 from "./assets/items/set-ice-pearl-helmet.png";
+import setItem33 from "./assets/items/set-ice-pearl-gloves.png";
+import setItem34 from "./assets/items/set-ice-pearl-legguards.png";
+import setItem35 from "./assets/items/set-ice-pearl-ring.png";
+import setItem36 from "./assets/items/set-lightning-storm-armor.png";
+import setItem37 from "./assets/items/set-lightning-storm-shield.png";
+import setItem38 from "./assets/items/set-lightning-storm-gloves.png";
+import setItem39 from "./assets/items/set-lightning-storm-shoes.png";
+import setItem40 from "./assets/items/set-poison-snake-helmet.png";
+import setItem41 from "./assets/items/set-poison-snake-armor.png";
+import setItem42 from "./assets/items/set-poison-snake-shoes.png";
+import setItem43 from "./assets/items/set-poison-emerald-ring.png";
+import setItem44 from "./assets/items/set-lightning-storm-legguards.png";
+import setItem45 from "./assets/items/set-lightning-storm-ring.png";
+import setItem46 from "./assets/items/set-poison-snake-legguards.png";
+import setLionHelmet from "./assets/items/set-lion-helmet.png";
+import setLionArmor from "./assets/items/set-lion-armor.png";
+import setLionShield from "./assets/items/set-lion-shield.png";
+import setLionRing from "./assets/items/set-lion-ring.png";
+import setShadowWolfSword from "./assets/items/set-shadow-wolf-sword.png";
+import setShadowWolfGloves from "./assets/items/set-shadow-wolf-gloves.png";
+import setShadowWolfShoes from "./assets/items/set-shadow-wolf-shoes.png";
+import setShadowWolfLegguards from "./assets/items/set-shadow-wolf-legguards.png";
+import setPhoenixBow from "./assets/items/set-phoenix-bow.png";
+import setPhoenixHelmet from "./assets/items/set-phoenix-helmet.png";
+import setPhoenixGloves from "./assets/items/set-phoenix-gloves.png";
+import setPhoenixShoes from "./assets/items/set-phoenix-shoes.png";
+import setIceDiamondAxe from "./assets/items/set-ice-diamond-axe.png";
+import setIceDiamondArmor from "./assets/items/set-ice-diamond-armor.png";
+import setIceDiamondLegguards from "./assets/items/set-ice-diamond-legguards.png";
+import setIceDiamondRing from "./assets/items/set-ice-diamond-ring.png";
+import accountPremium from "./assets/icons/account-premium.png";
+import accountAmigo from "./assets/icons/account-amigo.png";
+import accountTiger from "./assets/icons/account-tiger.png";
+import potion50 from "./assets/icons/potion-50.png";
+import potion100 from "./assets/icons/potion-100.png";
+import potion200 from "./assets/icons/potion-200.png";
+import potion500 from "./assets/icons/potion-500.png";
+import potion1000 from "./assets/icons/potion-1000.png";
+
+export { gameLogo };
+
+import textVictory from "./assets/text-victory.png";
+import textDefeat from "./assets/text-defeat.png";
+// Raviv's 3D result words (2026-12-24): "ניצחון" in engraved gold letters,
+// "הפסד" in blue steel letters with dripping blood. Cut out from his images
+// with the dark background removed to transparency, so the words sit on the
+// quest scene / battle report with no frame and no pasted rectangle.
+export const RESULT_TEXT_IMAGES = { victory: textVictory, defeat: textDefeat };
+
+import digitGold0 from "./assets/digits/gold-0.png";
+import digitGold1 from "./assets/digits/gold-1.png";
+import digitGold2 from "./assets/digits/gold-2.png";
+import digitGold3 from "./assets/digits/gold-3.png";
+import digitGold4 from "./assets/digits/gold-4.png";
+import digitGold5 from "./assets/digits/gold-5.png";
+import digitGold6 from "./assets/digits/gold-6.png";
+import digitGold7 from "./assets/digits/gold-7.png";
+import digitGold8 from "./assets/digits/gold-8.png";
+import digitGold9 from "./assets/digits/gold-9.png";
+import digitGoldComma from "./assets/digits/gold-comma.png";
+import digitRed0 from "./assets/digits/red-0.png";
+import digitRed1 from "./assets/digits/red-1.png";
+import digitRed2 from "./assets/digits/red-2.png";
+import digitRed3 from "./assets/digits/red-3.png";
+import digitRed4 from "./assets/digits/red-4.png";
+import digitRed5 from "./assets/digits/red-5.png";
+import digitRed6 from "./assets/digits/red-6.png";
+import digitRed7 from "./assets/digits/red-7.png";
+import digitRed8 from "./assets/digits/red-8.png";
+import digitRed9 from "./assets/digits/red-9.png";
+import digitRedComma from "./assets/digits/red-comma.png";
+// Player-card gold digits in Raviv's reference design (66,635 gold / 500
+// red, 2026-12-24): thick engraved 3D glyphs cut one by one from a digit
+// sheet in that exact style, black background removed to transparency with
+// the glow feathered (no pasted rectangle). Every glyph shares one canvas
+// height (240) and baseline; `pad` is the glow margin left of the digit
+// body and `adv` the tight advance to the next digit, so the composed
+// number keeps the reference spacing at any length.
+export type DigitGlyph = { src: string; w: number; adv: number };
+export const DIGIT_GLYPHS: Record<"gold" | "red", { pad: number; glyphs: Record<string, DigitGlyph> }> = {
+  gold: {
+    pad: 19.6,
+    glyphs: {
+      "0": { src: digitGold0, w: 162, adv: 132.8 }, "1": { src: digitGold1, w: 105, adv: 76.2 },
+      "2": { src: digitGold2, w: 125, adv: 96.6 }, "3": { src: digitGold3, w: 127, adv: 98.1 },
+      "4": { src: digitGold4, w: 129, adv: 100.4 }, "5": { src: digitGold5, w: 122, adv: 93.6 },
+      "6": { src: digitGold6, w: 132, adv: 103.4 }, "7": { src: digitGold7, w: 127, adv: 98.1 },
+      "8": { src: digitGold8, w: 133, adv: 104.2 }, "9": { src: digitGold9, w: 139, adv: 110.2 },
+      ",": { src: digitGoldComma, w: 83, adv: 54.3 },
+    },
+  },
+  red: {
+    pad: 18.9,
+    glyphs: {
+      "0": { src: digitRed0, w: 158, adv: 130.5 }, "1": { src: digitRed1, w: 101, adv: 73.2 },
+      "2": { src: digitRed2, w: 121, adv: 93.5 }, "3": { src: digitRed3, w: 123, adv: 95.7 },
+      "4": { src: digitRed4, w: 125, adv: 97.2 }, "5": { src: digitRed5, w: 117, adv: 89.2 },
+      "6": { src: digitRed6, w: 125, adv: 97.9 }, "7": { src: digitRed7, w: 122, adv: 94.3 },
+      "8": { src: digitRed8, w: 127, adv: 99.3 }, "9": { src: digitRed9, w: 138, adv: 110.2 },
+      ",": { src: digitRedComma, w: 82, adv: 54.4 },
+    },
+  },
+};
+
+// Hand-painted menu icons in the reference menu style (generated 2026-12-18,
+// black background removed to transparency, sharp artwork untouched).
+export const MENU_ICONS: Record<string, string> = {
+  base: tabBase, merchant: tabMerchant, quests: tabQuests, royal: tabRoyal,
+  clan: tabClan, spells: tabSpells, ranking: tabRanking, messages: tabMessages,
+  hall: tabHall, guide: tabGuide, bank: tabBank,
+};
+
+// Raviv's royal spear artwork for the כידון מלכותי spell card (2026-12-24),
+// navy background removed to transparency, whole spear uncropped.
+export const SPELL_ROYAL_SPEAR_ICON = spellRoyalSpear;
+
+// Raviv's four-heroes artwork (werewolf, wizard, warrior, elf with the
+// Knight Wars logo in a gold frame), shown whole at the top of the
+// registration / login entry screen.
+export const AUTH_HERO_IMAGE = authHeroes;
+
+// Element icons for the base element plaques, cut from Raviv's reference
+// (2026-12-24): bare glowing flame / snowflake / skull / lightning bolt with
+// no ring around them, dark glass removed to transparency.
+export const ELEMENT_PLAQUE_ICONS: Record<string, string> = {
+  fire: elementPlaqueFire, ice: elementPlaqueIce,
+  poison: elementPlaquePoison, lightning: elementPlaqueLightning,
+};
+
+// Set motif strips for the set-bonus bars, cut from Raviv's reference
+// (2026-12-24): each set's artwork on the left of its bar, fading into the
+// dark bar. Keyed by setId.
+export const SET_MOTIF_IMAGES: Record<string, string> = {
+  fire: setMotifFire, ice: setMotifIce, lightning: setMotifLightning,
+  poison: setMotifPoison, lion: setMotifLion, shadowWolf: setMotifShadowWolf,
+  phoenix: setMotifPhoenix, iceDiamond: setMotifIceDiamond,
+};
+
+export const ITEM_IMAGES: Record<string, string[]> = {
+  weapon: [weapon1, weapon2, weapon3, weapon4, weapon5, weapon6, weapon7, weapon8, weapon9],
+  shield: [shield1, shield2, shield3, shield4, shield5, shield6, shield7, shield8, shield9],
+  helmet: [helmet1, helmet2, helmet3, helmet4, helmet5, helmet6, helmet7, helmet8, helmet9],
+};
+export const MEDAL_IMAGES: Record<number, string> = {
+  50: medal50,
+  200: medal200,
+  800: medal800,
+  2000: medal2000,
+  5000: medal5000,
+  20000: medal20000,
+  60000: medal60000,
+  200000: medal200000,
+};
+export const CLASS_IMAGES = { werewolf: classWerewolf, warrior: classWarrior, wizard: classWizard, elf: classElf };
+export { rubySword, rubyBatSet };
+
+// Raviv's own resource icons, shown beside the numbers in the top bar.
+export const RESOURCE_ICONS = {
+  gold: iconGold,
+  rubies: iconRubies,
+  questPoints: iconQuestPoints,
+  mana: iconMana,
+  health: iconHealth,
+};
+
+const TIERED: Record<string, string[]> = {
+  weapon: ITEM_IMAGES.weapon ?? [],
+  shield: ITEM_IMAGES.shield ?? [],
+  helmet: ITEM_IMAGES.helmet ?? [],
+};
+// Every slot has at least 6 distinct pictures (one per merchant tier), so no
+// two items in a merchant category ever share an image.
+const BANDED: Record<string, string[]> = {
+  armor: [armorBasic, armorBronze, armorMid, armorGold, armorShadow, armorDragon],
+  gloves: [glovesBasic, glovesBronze, glovesMid, glovesGold, glovesShadow, glovesDragon],
+  legguards: [legguardsBasic, legguardsBronze, legguardsMid, legguardsGold, legguardsShadow, legguardsDragon],
+  shoes: [shoesBasic, shoesBronze, shoesMid, shoesGold, shoesShadow, shoesDragon],
+  ring: [ringBasic, ringEmerald, ringMid, ringAmethyst, ringDiamond, ringDragon, ringOpal],
+};
+
+// Raviv's elemental spell icons (fire/ice/poison/lightning), black
+// background removed to transparency, shown in item details, spells and
+// battle reports.
+export const ELEMENT_IMAGES: Record<string, string> = {
+  fire: elementFire, ice: elementIce, poison: elementPoison, lightning: elementLightning,
+};
+
+// Parameter enchant icons (attack red swords, defense blue shield, fitness
+// orange arm, luck green clover), cropped from Raviv's sheet with the black
+// background removed to transparency, sharp artwork untouched.
+export const ENCHANT_IMAGES: Record<string, string> = {
+  attack: enchantAttack, defense: enchantDefense, fitness: enchantFitness, luck: enchantLuck,
+};
+
+// Raviv's defense-card scrolls, one per element.
+export const CARD_IMAGES: Record<string, string> = {
+  fire: cardFire, ice: cardIce, poison: cardPoison, lightning: cardLightning,
+};
+
+// Set items cropped from Raviv's sheets (two 4x4 sheets, then a 4x3
+// completion sheet plus 3 closing pieces — 47 items, black background
+// removed to transparency), keyed by the catalog imageKey. Every one of
+// the four sets now covers all 8 equipment slots.
+export const SET_ITEM_IMAGES: Record<string, string> = { "fire-sword": setItem0, "ice-bow": setItem1, "lightning-spear": setItem2, "poison-dagger": setItem3, "fire-shield": setItem4, "ice-pearl-armor": setItem5, "ice-wolf-helmet": setItem6, "fire-lion-ring": setItem7, "poison-snake-gloves": setItem8, "fire-bat-shoes": setItem9, "lightning-moon-flail": setItem10, "ice-shield": setItem11, "lightning-hammer": setItem12, "poison-shuriken": setItem13, "ice-armor": setItem14, "lightning-sun-helmet": setItem15, "fire-bat-axe": setItem16, "poison-snake-shield": setItem17, "lightning-armor": setItem18, "fire-sun-gloves": setItem19, "ice-amethyst-shoes": setItem20, "fire-dragon-legguards": setItem21, "ice-ring": setItem22, "fire-phoenix-helmet": setItem23, "ice-spear": setItem24, "lightning-bow": setItem25, "poison-skull-armor": setItem26, "lightning-eagle-shield": setItem27, "lightning-moon-dagger": setItem28, "lightning-copper-hammer": setItem29, "poison-snake-ring": setItem30, "fire-bat-armor": setItem31, "ice-pearl-helmet": setItem32, "ice-pearl-gloves": setItem33, "ice-pearl-legguards": setItem34, "ice-pearl-ring": setItem35, "lightning-storm-armor": setItem36, "lightning-storm-shield": setItem37, "lightning-storm-gloves": setItem38, "lightning-storm-shoes": setItem39, "poison-snake-helmet": setItem40, "poison-snake-armor": setItem41, "poison-snake-shoes": setItem42, "poison-emerald-ring": setItem43, "lightning-storm-legguards": setItem44, "lightning-storm-ring": setItem45, "poison-snake-legguards": setItem46,
+  // New 4-piece sets from Raviv's 4x4 sheet (2026-12-18), cropped with the
+  // black background removed to transparency, artwork sharp.
+  "lion-helmet": setLionHelmet, "lion-armor": setLionArmor,
+  "lion-shield": setLionShield, "lion-ring": setLionRing,
+  "shadow-wolf-sword": setShadowWolfSword, "shadow-wolf-gloves": setShadowWolfGloves,
+  "shadow-wolf-shoes": setShadowWolfShoes, "shadow-wolf-legguards": setShadowWolfLegguards,
+  "phoenix-bow": setPhoenixBow, "phoenix-helmet": setPhoenixHelmet,
+  "phoenix-gloves": setPhoenixGloves, "phoenix-shoes": setPhoenixShoes,
+  "ice-diamond-axe": setIceDiamondAxe, "ice-diamond-armor": setIceDiamondArmor,
+  "ice-diamond-legguards": setIceDiamondLegguards, "ice-diamond-ring": setIceDiamondRing,
+};
+
+// Special emblem for each royal-hall account (generated 2026-12-18, black
+// background removed to transparency): premium golden crown with a ruby,
+// amigo armored handshake, tiger head.
+export const ACCOUNT_ICONS = {
+  premium: accountPremium,
+  amigo: accountAmigo,
+  tiger: accountTiger,
+};
+
+// Raviv's health-potion designs, one bottle per size (50/100/200/500/1000),
+// cropped without the text below the bottle, black background removed to
+// transparency. Shown at the merchant and in the bag by potion size.
+export const POTION_IMAGES: Record<string, string> = {
+  p50: potion50, p100: potion100, p200: potion200, p500: potion500, p1000: potion1000,
+};
+
+/** Every item gets artwork matching its slot and, for weapons, its weapon type. */
+export function itemImageSrc(slot: string, tier: number, weaponType?: string, imageKey?: string): string {
+  if (imageKey && SET_ITEM_IMAGES[imageKey]) return SET_ITEM_IMAGES[imageKey];
+  const t = Math.min(9, Math.max(1, tier));
+  if (slot === "weapon") {
+    switch (weaponType) {
+      case "חרב":
+        return t <= 2 ? weaponSwordBasic : t <= 4 ? weaponSwordGold : t === 5 ? rubySword : weaponSwordDragon;
+      case "פיגיון":
+        return t <= 4 ? weaponDagger : weaponDaggerEpic;
+      case "פטיש":
+        return t <= 4 ? weaponHammer : weaponHammerEpic;
+      case "כידון":
+        return weaponSpear;
+      case "כוכבי נינג'ה":
+        return weaponShuriken;
+      case "מורג":
+        return weaponFlail;
+      case "חץ וקשת":
+        return weaponBow;
+      default: // גרזן — the 9-tier axe sheet
+        return TIERED.weapon?.[t - 1] ?? weaponSwordBasic;
+    }
+  }
+  const tiered = TIERED[slot];
+  if (tiered?.length) return tiered[t - 1] ?? tiered[0] ?? armorBasic;
+  const band = BANDED[slot] ?? BANDED.armor;
+  if (!band?.length) return armorBasic;
+  return band[Math.min(t - 1, band.length - 1)] ?? armorBasic;
+}
+
+// Raviv's quest map and win/lose creature scenes (2026-12-18). The baked-in
+// HUD/banner were cropped off; the game draws its own timer, HP bars and
+// victory/defeat banner over the scene. Variants are picked at random by
+// outcome: sad/angry creature when the player wins, celebrating/wild when
+// the player loses.
+import questMap from "./assets/quests/quest-map.jpg";
+// Beach (2026-12-24): Raviv's giant parrot and captain scenes, parchment
+// sign cropped off; the designed victory/defeat text is drawn over them.
+import parrotWinAngry from "./assets/quests/parrot-win-angry.jpg";
+import parrotWinCrying from "./assets/quests/parrot-win-crying.jpg";
+import parrotLoseStick from "./assets/quests/parrot-lose-stick.jpg";
+import parrotLoseWings from "./assets/quests/parrot-lose-wings.jpg";
+import captainWinAngry from "./assets/quests/captain-win-angry.jpg";
+import captainWinCrying from "./assets/quests/captain-win-crying.jpg";
+import captainLoseWild from "./assets/quests/captain-lose-wild.jpg";
+import captainLoseCelebrate from "./assets/quests/captain-lose-celebrate.jpg";
+import drunkWinAngry from "./assets/quests/drunk-win-angry.jpg";
+import drunkWinCrying from "./assets/quests/drunk-win-crying.jpg";
+import drunkLoseCoconut from "./assets/quests/drunk-lose-coconut.jpg";
+import drunkLoseCelebrate from "./assets/quests/drunk-lose-celebrate.jpg";
+// Jungle (2026-12-24): Raviv's jungle tiger and shaman scenes, parchment
+// sign cropped off, plus the original tribal-warriors scenes.
+import tigerWinAngry from "./assets/quests/tiger-win-angry.jpg";
+import tigerWinLeaves from "./assets/quests/tiger-win-leaves.jpg";
+import tigerLoseLaugh from "./assets/quests/tiger-lose-laugh.jpg";
+import tigerLoseRoll from "./assets/quests/tiger-lose-roll.jpg";
+import shamanWinLeaves from "./assets/quests/shaman-win-leaves.jpg";
+import shamanWinAngry from "./assets/quests/shaman-win-angry.jpg";
+import shamanLoseLaugh from "./assets/quests/shaman-lose-laugh.jpg";
+import shamanLoseRoll from "./assets/quests/shaman-lose-roll.jpg";
+import jungleWinAngry from "./assets/quests/jungle-win.jpg";
+import jungleWinSad from "./assets/quests/jungle-win-sad.jpg";
+import jungleLose from "./assets/quests/jungle-lose.jpg";
+import dragonWin from "./assets/quests/dragon-win-hi.jpg";
+import dragonLoseFire from "./assets/quests/dragon-lose.jpg";
+import dragonLoseRoar from "./assets/quests/dragon-lose-2.jpg";
+// Sea (2026-12-24): three creatures — the original octopus scenes plus
+// Raviv's shark and anglerfish scenes, parchment sign cropped off; the
+// designed victory/defeat text is drawn over them.
+import octopusWinAngry from "./assets/quests/octopus-win-angry.jpg";
+import octopusWinSad from "./assets/quests/octopus-win-sad.jpg";
+import octopusLoseWild from "./assets/quests/octopus-lose-wild.jpg";
+import octopusLoseCelebrate from "./assets/quests/octopus-lose-celebrate.jpg";
+import sharkWinAngry from "./assets/quests/shark-win-angry.jpg";
+import sharkWinCrying from "./assets/quests/shark-win-crying.jpg";
+import sharkLoseStones from "./assets/quests/shark-lose-stones.jpg";
+import sharkLose from "./assets/quests/shark-lose.jpg";
+import anglerWinAngry from "./assets/quests/angler-win-angry.jpg";
+import anglerWinCrying from "./assets/quests/angler-win-crying.jpg";
+import anglerLoseStones from "./assets/quests/angler-lose-stones.jpg";
+import anglerLose from "./assets/quests/angler-lose.jpg";
+// Expedition maps (2026-12-18): Raviv's level-15 map (barbarians, eagle,
+// lake crocodile, caveman) with its win/lose sheet cropped of the baked
+// banner, and the level-30 map (lava dragon, ghost castle, ice cave,
+// desert sphinx) with a matching win/lose sheet generated the same day.
+import questMap15 from "./assets/quests/quest-map-15.jpg";
+import questMap30 from "./assets/quests/quest-map-30.jpg";
+import barbarianWin from "./assets/quests/barbarian-win.jpg";
+import barbarianLose from "./assets/quests/barbarian-lose.jpg";
+import eagleWin from "./assets/quests/eagle-win.jpg";
+import eagleLose from "./assets/quests/eagle-lose.jpg";
+import crocodileWin from "./assets/quests/crocodile-win.jpg";
+import crocodileLose from "./assets/quests/crocodile-lose.jpg";
+import cavemanWin from "./assets/quests/caveman-win.jpg";
+import cavemanLose from "./assets/quests/caveman-lose.jpg";
+import sphinxWin from "./assets/quests/sphinx-win.jpg";
+import sphinxLose from "./assets/quests/sphinx-lose.jpg";
+import icecaveWin from "./assets/quests/icecave-win.jpg";
+import icecaveLose from "./assets/quests/icecave-lose.jpg";
+import ghostcastleWin from "./assets/quests/ghostcastle-win.jpg";
+import ghostcastleLose from "./assets/quests/ghostcastle-lose.jpg";
+import lavadragonWin from "./assets/quests/lavadragon-win.jpg";
+import lavadragonLose from "./assets/quests/lavadragon-lose.jpg";
+
+export const QUEST_MAP_IMAGE = questMap;
+export const QUEST_MAP_IMAGES: Record<string, string> = {
+  island: questMap,
+  expedition15: questMap15,
+  expedition30: questMap30,
+};
+export const QUEST_RESULT_IMAGES: Record<string, { win: string[]; lose: string[] }> = {
+  pirate: { win: [parrotWinAngry, parrotWinCrying, captainWinAngry, captainWinCrying, drunkWinAngry, drunkWinCrying], lose: [parrotLoseStick, parrotLoseWings, captainLoseWild, captainLoseCelebrate, drunkLoseCoconut, drunkLoseCelebrate] },
+  jungle: { win: [tigerWinAngry, tigerWinLeaves, shamanWinLeaves, shamanWinAngry, jungleWinAngry, jungleWinSad], lose: [tigerLoseLaugh, tigerLoseRoll, shamanLoseLaugh, shamanLoseRoll, jungleLose, jungleLose] },
+  dragon: { win: [dragonWin], lose: [dragonLoseFire, dragonLoseRoar] },
+  octopus: { win: [octopusWinAngry, octopusWinSad, sharkWinAngry, sharkWinCrying, anglerWinAngry, anglerWinCrying], lose: [octopusLoseWild, octopusLoseCelebrate, sharkLoseStones, sharkLose, anglerLoseStones, anglerLose] },
+  barbarian: { win: [barbarianWin], lose: [barbarianLose] },
+  eagle: { win: [eagleWin], lose: [eagleLose] },
+  crocodile: { win: [crocodileWin], lose: [crocodileLose] },
+  caveman: { win: [cavemanWin], lose: [cavemanLose] },
+  sphinx: { win: [sphinxWin], lose: [sphinxLose] },
+  icecave: { win: [icecaveWin], lose: [icecaveLose] },
+  ghostcastle: { win: [ghostcastleWin], lose: [ghostcastleLose] },
+  lavadragon: { win: [lavadragonWin], lose: [lavadragonLose] },
+};
