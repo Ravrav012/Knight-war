@@ -206,6 +206,12 @@ import textDefeat from "./assets/text-defeat.png";
 // quest scene / battle report with no frame and no pasted rectangle.
 export const RESULT_TEXT_IMAGES = { victory: textVictory, defeat: textDefeat };
 
+import textRoyal from "./assets/text-royal.png";
+// "היכל המלוכה" in the same engraved gold 3D letters as Raviv's "ניצחון"
+// reference (2026-12-25), generated from that reference and cut out with the
+// black background removed to transparency, for the royal hall title frame.
+export const ROYAL_TITLE_IMAGE = textRoyal;
+
 import digitGold0 from "./assets/digits/gold-0.png";
 import digitGold1 from "./assets/digits/gold-1.png";
 import digitGold2 from "./assets/digits/gold-2.png";
@@ -420,7 +426,9 @@ export function itemImageSrc(slot: string, tier: number, weaponType?: string, im
   return band[Math.min(t - 1, band.length - 1)] ?? armorBasic;
 }
 
-// Raviv's quest map and win/lose creature scenes (2026-12-18). The baked-in
+// Raviv's quest map and win/lose creature scenes (2026-12-18; first-levels
+// island map replaced with his new map 2026-12-25,
+// workspace/user/files/1000799413_0_nlci.jpg). The baked-in
 // HUD/banner were cropped off; the game draws its own timer, HP bars and
 // victory/defeat banner over the scene. Variants are picked at random by
 // outcome: sad/angry creature when the player wins, celebrating/wild when
@@ -471,28 +479,206 @@ import anglerWinAngry from "./assets/quests/angler-win-angry.jpg";
 import anglerWinCrying from "./assets/quests/angler-win-crying.jpg";
 import anglerLoseStones from "./assets/quests/angler-lose-stones.jpg";
 import anglerLose from "./assets/quests/angler-lose.jpg";
-// Expedition maps (2026-12-18): Raviv's level-15 map (barbarians, eagle,
-// lake crocodile, caveman) with its win/lose sheet cropped of the baked
-// banner, and the level-30 map (lava dragon, ghost castle, ice cave,
-// desert sphinx) with a matching win/lose sheet generated the same day.
+// Expedition maps (2026-12-18; both replaced 2026-12-25 with Raviv's new
+// maps with baked "התחל משימה" plaques — level 15:
+// workspace/user/files/1000799431_1_a0fz.jpg, level 30:
+// workspace/user/files/1000799415_2_ugb8.jpg): Raviv's level-15 map
+// (barbarians, eagle, lake crocodile, caveman) with its win/lose sheet
+// cropped of the baked banner, and the level-30 map (lava dragon, ghost
+// castle, ice cave, desert sphinx) with a matching win/lose sheet
+// generated the same day.
 import questMap15 from "./assets/quests/quest-map-15.jpg";
 import questMap30 from "./assets/quests/quest-map-30.jpg";
+// Barbarian win/lose from Raviv's four images (2026-12-25:
+// workspace/user/files/1000799533_50_71t6.jpg defeated/dizzy,
+// 1000799417_48_4kz3.jpg defeated/crying, 1000799532_49_35v7.jpg
+// celebrating/axes, 1000799416_47_9t91.jpg celebrating/sparkles).
 import barbarianWin from "./assets/quests/barbarian-win.jpg";
+import barbarianWinCrying from "./assets/quests/barbarian-win-crying.jpg";
 import barbarianLose from "./assets/quests/barbarian-lose.jpg";
+import barbarianLoseSparkles from "./assets/quests/barbarian-lose-sparkles.jpg";
+// Eagle win/lose from Raviv's four images (2026-12-25:
+// workspace/user/files/1000799530_15_bupq.jpg defeated/dizzy,
+// 1000799421_18_1kxd.jpg defeated/crying, 1000799531_16_79by.jpg
+// celebrating/wings spread, 1000799420_17_8giq.jpg celebrating/sparkles).
 import eagleWin from "./assets/quests/eagle-win.jpg";
+import eagleWinCrying from "./assets/quests/eagle-win-crying.jpg";
 import eagleLose from "./assets/quests/eagle-lose.jpg";
+import eagleLoseSparkles from "./assets/quests/eagle-lose-sparkles.jpg";
+// Crocodile win/lose from Raviv's four images (2026-12-25:
+// workspace/user/files/1000799534_19_g370.jpg defeated/dizzy,
+// 1000799419_21_a7k7.jpg defeated/crying, 1000799538_20_d26x.jpg
+// celebrating/laughing, 1000799418_22_vzzx.jpg celebrating/sparkles).
 import crocodileWin from "./assets/quests/crocodile-win.jpg";
+import crocodileWinCrying from "./assets/quests/crocodile-win-crying.jpg";
 import crocodileLose from "./assets/quests/crocodile-lose.jpg";
+import crocodileLoseSparkles from "./assets/quests/crocodile-lose-sparkles.jpg";
+// Giant chameleon joined the lake the same day (Raviv's images:
+// workspace/user/files/1000799470_23_kwu1.jpg defeated/dizzy,
+// 1000799471_26_bp5r.jpg defeated/crying, 1000799469_24_wgev.jpg
+// celebrating/on rock, 1000799468_25_0u0i.jpg celebrating/tongue).
+import chameleonWin from "./assets/quests/chameleon-win.jpg";
+import chameleonWinCrying from "./assets/quests/chameleon-win-crying.jpg";
+import chameleonLose from "./assets/quests/chameleon-lose.jpg";
+import chameleonLoseTongue from "./assets/quests/chameleon-lose-tongue.jpg";
+// Orangutan joined the lake the same day (Raviv's images:
+// workspace/user/files/1000799466_29_f937.jpg defeated/crying,
+// 1000799465_30_dx7q.jpg defeated/flat, 1000799467_28_cdnx.jpg
+// celebrating/fist, 1000799464_27_sn0x.jpg celebrating/coconut).
+import orangutanWin from "./assets/quests/orangutan-win.jpg";
+import orangutanWinFlat from "./assets/quests/orangutan-win-flat.jpg";
+import orangutanLose from "./assets/quests/orangutan-lose.jpg";
+import orangutanLoseCoconut from "./assets/quests/orangutan-lose-coconut.jpg";
+// Black panther joined the lake the same day (Raviv's images:
+// workspace/user/files/1000799463_33_ktlk.jpg defeated/crying,
+// 1000799462_34_sxs1.jpg defeated/flat, 1000799461_31_2ez2.jpg
+// celebrating/on rock, 1000799460_32_yt1e.jpg celebrating/paw raised).
+import pantherWin from "./assets/quests/panther-win.jpg";
+import pantherWinFlat from "./assets/quests/panther-win-flat.jpg";
+import pantherLose from "./assets/quests/panther-lose.jpg";
+import pantherLosePaw from "./assets/quests/panther-lose-paw.jpg";
+// Giant carnivorous plant and giant anaconda joined the lake the same
+// day (Raviv's images: plant workspace/user/files/1000799458_35_epei.jpg
+// defeated/dizzy, 1000799459_38_hs0b.jpg defeated/flat,
+// 1000799457_36_8vbc.jpg celebrating/laughing, 1000799456_37_3bhm.jpg
+// celebrating/roaring; anaconda 1000799455_40_3h19.jpg defeated/crying,
+// 1000799454_41_1zaz.jpg defeated/dizzy, 1000799452_39_bbh4.jpg
+// celebrating/sparkles, 1000799453_42_tb45.jpg celebrating/rocks).
+import plantWin from "./assets/quests/plant-win.jpg";
+import plantWinFlat from "./assets/quests/plant-win-flat.jpg";
+import plantLose from "./assets/quests/plant-lose.jpg";
+import plantLoseRoar from "./assets/quests/plant-lose-roar.jpg";
+import anacondaWin from "./assets/quests/anaconda-win.jpg";
+import anacondaWinDizzy from "./assets/quests/anaconda-win-dizzy.jpg";
+import anacondaLose from "./assets/quests/anaconda-lose.jpg";
+import anacondaLoseRock from "./assets/quests/anaconda-lose-rock.jpg";
+// Giant poisonous frog joined the lake the same day (Raviv's images:
+// workspace/user/files/1000799451_45_tu1l.jpg defeated/crying,
+// 1000799450_46_swfg.jpg defeated/dizzy, 1000799448_44_2pt5.jpg
+// celebrating/fist, 1000799449_43_87ef.jpg celebrating/poison spit).
+import frogWin from "./assets/quests/frog-win.jpg";
+import frogWinDizzy from "./assets/quests/frog-win-dizzy.jpg";
+import frogLose from "./assets/quests/frog-lose.jpg";
+import frogLosePoison from "./assets/quests/frog-lose-poison.jpg";
+// Caveman win/lose replaced 2026-12-25 with Raviv's four images
+// (workspace/user/files/1000799509_3_nu1z.jpg defeated/broken club,
+// 1000799435_6_vjno.jpg defeated/holding head, 1000799432_5_derk.jpg
+// celebrating with club, 1000799433_4_knzr.jpg celebrating with rock).
 import cavemanWin from "./assets/quests/caveman-win.jpg";
+import cavemanWinHead from "./assets/quests/caveman-win-head.jpg";
 import cavemanLose from "./assets/quests/caveman-lose.jpg";
+import cavemanLoseRock from "./assets/quests/caveman-lose-rock.jpg";
+// Mammoth and troll joined the cave the same day (Raviv's images:
+// mammoth workspace/user/files/1000799443_9_v35q.jpg defeated/crying,
+// 1000799442_10_zdkg.jpg defeated/dizzy, 1000799440_8_kdxw.jpg
+// celebrating/trumpeting, 1000799441_7_pusu.jpg celebrating/rock;
+// troll 1000799447_12_hw1v.jpg defeated/crying, 1000799446_13_t26n.jpg
+// defeated/dizzy, 1000799444_11_5gog.jpg celebrating/club,
+// 1000799445_14_2wvn.jpg celebrating/rock).
+import mammothWin from "./assets/quests/mammoth-win.jpg";
+import mammothWinDizzy from "./assets/quests/mammoth-win-dizzy.jpg";
+import mammothLose from "./assets/quests/mammoth-lose.jpg";
+import mammothLoseRock from "./assets/quests/mammoth-lose-rock.jpg";
+import trollWin from "./assets/quests/troll-win.jpg";
+import trollWinDizzy from "./assets/quests/troll-win-dizzy.jpg";
+import trollLose from "./assets/quests/troll-lose.jpg";
+import trollLoseRock from "./assets/quests/troll-lose-rock.jpg";
+// Sphinx win/lose from Raviv's four images (2026-12-25:
+// workspace/user/files/1000799537_72_vq4g.jpg defeated/crying,
+// 1000799427_74_u3od.jpg defeated/angry, 1000799540_71_8mtz.jpg
+// celebrating/fist, 1000799426_73_p9ui.jpg celebrating/sparkles).
 import sphinxWin from "./assets/quests/sphinx-win.jpg";
+import sphinxWinAngry from "./assets/quests/sphinx-win-angry.jpg";
 import sphinxLose from "./assets/quests/sphinx-lose.jpg";
+import sphinxLoseSparkles from "./assets/quests/sphinx-lose-sparkles.jpg";
+// Giant sand scorpion joined the desert the same day (Raviv's images:
+// workspace/user/files/1000799500_83_70i4.jpg defeated/crying,
+// 1000799499_86_z68y.jpg defeated/dizzy, 1000799498_84_z60a.jpg
+// celebrating/sting, 1000799497_85_u3xb.jpg celebrating/claws).
+import scorpionWin from "./assets/quests/scorpion-win.jpg";
+import scorpionWinDizzy from "./assets/quests/scorpion-win-dizzy.jpg";
+import scorpionLose from "./assets/quests/scorpion-lose.jpg";
+import scorpionLoseClaws from "./assets/quests/scorpion-lose-claws.jpg";
+// Royal cobra joined the desert the same day (Raviv's images:
+// workspace/user/files/1000799495_87_10lh.jpg defeated/dizzy,
+// 1000799496_90_y2rf.jpg defeated/crying, 1000799494_88_w73q.jpg
+// celebrating/hood up, 1000799493_89_y1sr.jpg celebrating/glowing).
+import cobraWin from "./assets/quests/cobra-win.jpg";
+import cobraWinCrying from "./assets/quests/cobra-win-crying.jpg";
+import cobraLose from "./assets/quests/cobra-lose.jpg";
+import cobraLoseGlow from "./assets/quests/cobra-lose-glow.jpg";
+// Yeti win/lose from Raviv's four images (2026-12-25:
+// workspace/user/files/1000799542_63_gfps.jpg defeated/dizzy,
+// 1000799425_66_aaln.jpg defeated/crying, 1000799535_64_tddc.jpg
+// celebrating/arms up, 1000799424_65_bvev.jpg celebrating/sparkles).
 import icecaveWin from "./assets/quests/icecave-win.jpg";
+import icecaveWinCrying from "./assets/quests/icecave-win-crying.jpg";
 import icecaveLose from "./assets/quests/icecave-lose.jpg";
+import icecaveLoseSparkles from "./assets/quests/icecave-lose-sparkles.jpg";
+// Frozen storm owl joined the ice cave the same day (Raviv's images:
+// workspace/user/files/1000799491_93_78wu.jpg defeated/crying,
+// 1000799490_94_2qyy.jpg defeated/dizzy, 1000799489_91_9gb3.jpg
+// celebrating/on crystal, 1000799488_92_rnp3.jpg celebrating/flying).
+import owlWin from "./assets/quests/owl-win.jpg";
+import owlWinDizzy from "./assets/quests/owl-win-dizzy.jpg";
+import owlLose from "./assets/quests/owl-lose.jpg";
+import owlLoseFly from "./assets/quests/owl-lose-fly.jpg";
+// Ice-armored polar bear joined the ice cave the same day (Raviv's images:
+// workspace/user/files/1000799486_95_nrm6.jpg defeated/dizzy,
+// 1000799487_98_ymlf.jpg defeated/crying, 1000799485_96_zwdr.jpg celebrating,
+// 1000799484_97_r43t.jpg celebrating with both paws up).
+import bearWin from "./assets/quests/bear-win.jpg";
+import bearWinCrying from "./assets/quests/bear-win-crying.jpg";
+import bearLose from "./assets/quests/bear-lose.jpg";
+import bearLosePaws from "./assets/quests/bear-lose-paws.jpg";
+// Ghost knight win/lose from Raviv's four images (2026-12-25:
+// workspace/user/files/1000799536_53_rahg.jpg defeated/sad,
+// 1000799423_52_6p1c.jpg defeated/crying, 1000799543_54_0fr8.jpg
+// celebrating/arms up, 1000799422_51_647i.jpg celebrating/sparkles).
+// Scarecrow joined the ghost castle the same day (1000799482_55_psrx.jpg
+// defeated/dizzy, 1000799483_58_798r.jpg defeated/crying,
+// 1000799480_57_ofqz.jpg celebrating/on wall, 1000799481_56_lmtl.jpg
+// celebrating/jumping).
 import ghostcastleWin from "./assets/quests/ghostcastle-win.jpg";
+import ghostcastleWinCrying from "./assets/quests/ghostcastle-win-crying.jpg";
 import ghostcastleLose from "./assets/quests/ghostcastle-lose.jpg";
+import ghostcastleLoseSparkles from "./assets/quests/ghostcastle-lose-sparkles.jpg";
+import scarecrowWin from "./assets/quests/scarecrow-win.jpg";
+import scarecrowWinCrying from "./assets/quests/scarecrow-win-crying.jpg";
+import scarecrowLose from "./assets/quests/scarecrow-lose.jpg";
+import scarecrowLoseJump from "./assets/quests/scarecrow-lose-jump.jpg";
+// Winged stone gargoyle joined the ghost castle the same day (Raviv's
+// images: workspace/user/files/1000799479_60_zcog.jpg defeated/crying,
+// 1000799478_61_q87i.jpg defeated/dizzy, 1000799476_59_hlje.jpg
+// celebrating/fists, 1000799477_62_uugn.jpg celebrating/claws).
+import gargoyleWin from "./assets/quests/gargoyle-win.jpg";
+import gargoyleWinDizzy from "./assets/quests/gargoyle-win-dizzy.jpg";
+import gargoyleLose from "./assets/quests/gargoyle-lose.jpg";
+import gargoyleLoseClaws from "./assets/quests/gargoyle-lose-claws.jpg";
+// Lava dragon win/lose from Raviv's four images (2026-12-25:
+// workspace/user/files/1000799541_68_n9d6.jpg defeated/flat,
+// 1000799429_69_xng9.jpg defeated/crying, 1000799539_67_j4n2.jpg
+// celebrating/roaring, 1000799428_70_3u8b.jpg celebrating/lava rocks).
 import lavadragonWin from "./assets/quests/lavadragon-win.jpg";
+import lavadragonWinCrying from "./assets/quests/lavadragon-win-crying.jpg";
 import lavadragonLose from "./assets/quests/lavadragon-lose.jpg";
+import lavadragonLoseRock from "./assets/quests/lavadragon-lose-rock.jpg";
+// Lava-and-rock golem joined the volcano the same day (Raviv's images:
+// workspace/user/files/1000799507_77_hlwu.jpg defeated/dizzy,
+// 1000799508_76_lt5a.jpg defeated/flat, 1000799505_75_nxlg.jpg
+// celebrating/fist, 1000799506_78_aq9d.jpg celebrating/lava ball).
+import golemWin from "./assets/quests/golem-win.jpg";
+import golemWinFlat from "./assets/quests/golem-win-flat.jpg";
+import golemLose from "./assets/quests/golem-lose.jpg";
+import golemLoseBall from "./assets/quests/golem-lose-ball.jpg";
+// Giant fire salamander joined the volcano the same day (Raviv's images:
+// workspace/user/files/1000799502_80_ucuu.jpg defeated/dizzy,
+// 1000799504_82_1xyp.jpg defeated/flat, 1000799503_79_cxs5.jpg
+// celebrating/claws, 1000799501_81_vc3b.jpg celebrating/fire breath).
+import salamanderWin from "./assets/quests/salamander-win.jpg";
+import salamanderWinFlat from "./assets/quests/salamander-win-flat.jpg";
+import salamanderLose from "./assets/quests/salamander-lose.jpg";
+import salamanderLoseFire from "./assets/quests/salamander-lose-fire.jpg";
 
 export const QUEST_MAP_IMAGE = questMap;
 export const QUEST_MAP_IMAGES: Record<string, string> = {
@@ -505,12 +691,12 @@ export const QUEST_RESULT_IMAGES: Record<string, { win: string[]; lose: string[]
   jungle: { win: [tigerWinAngry, tigerWinLeaves, shamanWinLeaves, shamanWinAngry, jungleWinAngry, jungleWinSad], lose: [tigerLoseLaugh, tigerLoseRoll, shamanLoseLaugh, shamanLoseRoll, jungleLose, jungleLose] },
   dragon: { win: [dragonWin], lose: [dragonLoseFire, dragonLoseRoar] },
   octopus: { win: [octopusWinAngry, octopusWinSad, sharkWinAngry, sharkWinCrying, anglerWinAngry, anglerWinCrying], lose: [octopusLoseWild, octopusLoseCelebrate, sharkLoseStones, sharkLose, anglerLoseStones, anglerLose] },
-  barbarian: { win: [barbarianWin], lose: [barbarianLose] },
-  eagle: { win: [eagleWin], lose: [eagleLose] },
-  crocodile: { win: [crocodileWin], lose: [crocodileLose] },
-  caveman: { win: [cavemanWin], lose: [cavemanLose] },
-  sphinx: { win: [sphinxWin], lose: [sphinxLose] },
-  icecave: { win: [icecaveWin], lose: [icecaveLose] },
-  ghostcastle: { win: [ghostcastleWin], lose: [ghostcastleLose] },
-  lavadragon: { win: [lavadragonWin], lose: [lavadragonLose] },
+  barbarian: { win: [barbarianWin, barbarianWinCrying], lose: [barbarianLose, barbarianLoseSparkles] },
+  eagle: { win: [eagleWin, eagleWinCrying], lose: [eagleLose, eagleLoseSparkles] },
+  crocodile: { win: [crocodileWin, crocodileWinCrying, chameleonWin, chameleonWinCrying, orangutanWin, orangutanWinFlat, pantherWin, pantherWinFlat, plantWin, plantWinFlat, anacondaWin, anacondaWinDizzy, frogWin, frogWinDizzy], lose: [crocodileLose, crocodileLoseSparkles, chameleonLose, chameleonLoseTongue, orangutanLose, orangutanLoseCoconut, pantherLose, pantherLosePaw, plantLose, plantLoseRoar, anacondaLose, anacondaLoseRock, frogLose, frogLosePoison] },
+  caveman: { win: [cavemanWin, cavemanWinHead, mammothWin, mammothWinDizzy, trollWin, trollWinDizzy], lose: [cavemanLose, cavemanLoseRock, mammothLose, mammothLoseRock, trollLose, trollLoseRock] },
+  sphinx: { win: [sphinxWin, sphinxWinAngry, scorpionWin, scorpionWinDizzy, cobraWin, cobraWinCrying], lose: [sphinxLose, sphinxLoseSparkles, scorpionLose, scorpionLoseClaws, cobraLose, cobraLoseGlow] },
+  icecave: { win: [icecaveWin, icecaveWinCrying, owlWin, owlWinDizzy, bearWin, bearWinCrying], lose: [icecaveLose, icecaveLoseSparkles, owlLose, owlLoseFly, bearLose, bearLosePaws] },
+  ghostcastle: { win: [ghostcastleWin, ghostcastleWinCrying, scarecrowWin, scarecrowWinCrying, gargoyleWin, gargoyleWinDizzy], lose: [ghostcastleLose, ghostcastleLoseSparkles, scarecrowLose, scarecrowLoseJump, gargoyleLose, gargoyleLoseClaws] },
+  lavadragon: { win: [lavadragonWin, lavadragonWinCrying, golemWin, golemWinFlat, salamanderWin, salamanderWinFlat], lose: [lavadragonLose, lavadragonLoseRock, golemLose, golemLoseBall, salamanderLose, salamanderLoseFire] },
 };

@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-Backpack, Crown, Footprints, Hand, HardHat, Hourglass, Lock,
+Backpack, Footprints, Hand, HardHat, Hourglass, Lock,
 MessageSquare, Moon, RefreshCw, Shield, Shirt, Skull,
 Sword, Swords, Timer, Trophy, X, CircleDot,
 type LucideIcon
 } from "lucide-react";
 import { api } from "./api";
-import { ACCOUNT_ICONS, CARD_IMAGES, CLASS_IMAGES, ELEMENT_IMAGES, ELEMENT_PLAQUE_ICONS, ENCHANT_IMAGES, MEDAL_IMAGES, MENU_ICONS, POTION_IMAGES, QUEST_MAP_IMAGE, QUEST_MAP_IMAGES, QUEST_RESULT_IMAGES, RESOURCE_ICONS, RESULT_TEXT_IMAGES, DIGIT_GLYPHS, AUTH_HERO_IMAGE, SET_MOTIF_IMAGES, SPELL_ROYAL_SPEAR_ICON, gameLogo, itemImageSrc, rubySword } from "./assets";
+import { ACCOUNT_ICONS, CARD_IMAGES, CLASS_IMAGES, ELEMENT_IMAGES, ELEMENT_PLAQUE_ICONS, ENCHANT_IMAGES, MEDAL_IMAGES, MENU_ICONS, POTION_IMAGES, QUEST_MAP_IMAGE, QUEST_MAP_IMAGES, QUEST_RESULT_IMAGES, RESOURCE_ICONS, RESULT_TEXT_IMAGES, ROYAL_TITLE_IMAGE, DIGIT_GLYPHS, AUTH_HERO_IMAGE, SET_MOTIF_IMAGES, SPELL_ROYAL_SPEAR_ICON, gameLogo, itemImageSrc, rubySword } from "./assets";
 import {
 AMIGO_PRICE_RUBIES, AMIGO_QUEST_POINTS_FLOOR, ATTACKS_OPEN_AT, AMIGO_QUESTS_PER_HOUR, AMIGO_QUEST_POINTS_PER_HOUR, AMIGO_AUTO_QUEST_MIN_HP_PCT, AMIGO_MANUAL_QUESTS_PER_HOUR, AMIGO_POTION_EVERY_QUESTS, AMIGO_POTION_HP_PCT, AMIGO_POTION_WAIT_MS, AMIGO_POTION_WAIT_PREMIUM_MS, BANK_DEPOSIT_COOLDOWN_MS, CARD_DEFENSE_PCT, CARD_MAX_PER_ELEMENT, CARD_PRICE_RUBIES, CARD_UNLOCK_LEVEL, CLAN_CREATE_PRICE_RUBIES, STAT_UPGRADE_UNDO_MS, attackLimitBlock, bankDepositQuote,
 MERCHANT_FULL_REFUND_LIMIT, MERCHANT_PARTIAL_GOLD_PCT, MERCHANT_PARTIAL_RUBY_PCT, merchantFullRefundsUsed, merchantRefundQuote,
@@ -493,15 +493,23 @@ function QuestScene({ image, alt, timerMs, playerPct, enemyPct, playerName, enem
   );
 }
 
-// Sea, jungle and beach scenes come in creature pairs
+// Sea, jungle, beach, cave and lake scenes come in creature pairs
 // (octopus/shark/anglerfish, tiger/shaman/warriors,
-// parrot/captain/drunk pirate): two variants per creature, so pick by the
-// enemy's name and let the stored variant choose the mood. Old pirate
-// names map to the captain.
+// parrot/captain/drunk pirate, caveman/mammoth/troll,
+// crocodile/giant chameleon/orangutan/black panther/carnivorous plant/anaconda/poisonous frog): two variants per
+// creature, so pick by the enemy's name and let the stored variant choose
+// the mood. Old pirate names map to the captain; old cave names
+// (ענק המערה / צייד הממותות) map to the caveman.
 function questImageIndex(siteId: string | undefined, enemyName: string, variant: number): number {
   if (siteId === "octopus") return (/פנס/.test(enemyName) ? 4 : /כריש/.test(enemyName) ? 2 : 0) + (variant % 2);
   if (siteId === "jungle") return (/לוחמ/.test(enemyName) ? 4 : /שאמאן/.test(enemyName) ? 2 : 0) + (variant % 2);
   if (siteId === "pirate") return (/שיכור/.test(enemyName) ? 4 : /חובל|חבורת/.test(enemyName) ? 2 : 0) + (variant % 2);
+  if (siteId === "caveman") return (/טרול/.test(enemyName) ? 4 : /ממותה/.test(enemyName) ? 2 : 0) + (variant % 2);
+  if (siteId === "crocodile") return (/צפרדע/.test(enemyName) ? 12 : /אנקונד/.test(enemyName) ? 10 : /צמח/.test(enemyName) ? 8 : /פנתר/.test(enemyName) ? 6 : /אורנג/.test(enemyName) ? 4 : /זיקית/.test(enemyName) ? 2 : 0) + (variant % 2);
+  if (siteId === "ghostcastle") return (/גרגויל/.test(enemyName) ? 4 : /דחליל/.test(enemyName) ? 2 : 0) + (variant % 2);
+  if (siteId === "lavadragon") return (/סלמנדרת/.test(enemyName) ? 4 : /גולם/.test(enemyName) ? 2 : 0) + (variant % 2);
+  if (siteId === "sphinx") return (/קוברה|קוברת/.test(enemyName) ? 4 : /עקרב/.test(enemyName) ? 2 : 0) + (variant % 2);
+  if (siteId === "icecave") return (/דוב/.test(enemyName) ? 4 : /ינשוף/.test(enemyName) ? 2 : 0) + (variant % 2);
   return variant;
 }
 
@@ -1416,11 +1424,14 @@ function BasePage({ state, me, clan, now, doAct, goTab }: {
       />
       <p className="text-center text-xs text-[#b8a888]">לחיצה אחת על חפץ מציגה פרטים</p>
 
-      <div className="panel panel-gold px-4 py-3 text-center">
-        <span className="glow-text inline-flex flex-wrap items-center justify-center gap-x-1.5 font-extrabold">
-          <span>שחקנים פעילים (החל מ־12 משימות ביום) מקבלים באותו יום בונוס 5</span>
-          <RubyIcon className="h-5 w-5" />
-          <span>לשעה</span>
+      <div className="panel panel-gold px-2 py-3 text-center">
+        <span className="glow-text flex flex-col items-center justify-center font-extrabold leading-snug text-[clamp(11.5px,3.85vw,17px)]">
+          <span className="whitespace-nowrap">שחקנים פעילים (החל מ־12 משימות ביום)</span>
+          <span className="inline-flex items-center justify-center gap-1 whitespace-nowrap">
+            <span>מקבלים באותו יום בונוס 5 אבני אודם</span>
+            <RubyIcon className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
+            <span>לשעה</span>
+          </span>
         </span>
         <div className="mt-1 text-xs text-[#b8a888]">
           משימות היום:{" "}
@@ -2358,28 +2369,44 @@ function MerchantPage({ state, me, now, doAct }: {
 }
 
 // Hotspot centers (percent of the map image) over each clickable place:
-// the "התחל משימה" plaques on the island and level-30 maps, and over the
-// creatures themselves on the level-15 map (caveman at his cave, eagle on
-// its nest, crocodile in the lake, barbarians with torches).
+// the baked "התחל משימה" plaque and its emblem on all three maps (Raviv's
+// new first-levels, level-15 and level-30 maps, 2026-12-25). The center
+// sits a little above the plaque so the difficulty/loot chip under the
+// hotspot clears the plaque text.
 const QUEST_MAP_POSITIONS: Record<string, { x: number; y: number }> = {
-  dragon: { x: 29.5, y: 20 },
-  octopus: { x: 88.5, y: 40 },
-  jungle: { x: 43, y: 62.5 },
-  pirate: { x: 76.5, y: 78 },
-  caveman: { x: 25, y: 30 },
-  eagle: { x: 88, y: 30 },
-  crocodile: { x: 32, y: 60 },
-  barbarian: { x: 87, y: 79 },
-  lavadragon: { x: 26.5, y: 38.5 },
-  ghostcastle: { x: 74, y: 38.5 },
-  icecave: { x: 26.5, y: 84.5 },
-  sphinx: { x: 74, y: 84.5 },
+  dragon: { x: 29, y: 18.5 },
+  octopus: { x: 88, y: 38 },
+  jungle: { x: 42.5, y: 58 },
+  pirate: { x: 75.5, y: 71 },
+  caveman: { x: 37.5, y: 23 },
+  eagle: { x: 78, y: 33 },
+  crocodile: { x: 32, y: 68 },
+  barbarian: { x: 76, y: 82 },
+  lavadragon: { x: 27.5, y: 37 },
+  ghostcastle: { x: 76.5, y: 37 },
+  icecave: { x: 27.5, y: 82 },
+  sphinx: { x: 76.5, y: 85 },
 };
 const QUEST_MAP_ALTS: Record<string, string> = {
   island: "מפת האי: הרי הקרח של הדרקון, ים התמנון, הכריש ודג הפנס, ג'ונגל השבט וחוף הפיראטים",
   expedition15: "מפת מסע רמה 15: איש המערות במערה, נשר בקן, תנין באגם וברברים עם לפידים",
   expedition30: "מפת מסע רמה 30: דרקון לבה על הר געש, טירת רוחות, מערת קרח וספינקס במדבר",
 };
+
+// A long site name with a comma ("ים התמנון, הכריש ודג הפנס") breaks right
+// after the comma, so the heading/button reads exactly two balanced lines
+// instead of leaving the last word alone on the next line.
+function SiteNameWithCommaBreak({ prefix, name }: { prefix: string; name: string }) {
+  const comma = name.indexOf(", ");
+  if (comma === -1) return <>{prefix}{name}</>;
+  return (
+    <>
+      {prefix}{name.slice(0, comma + 1)}
+      <br />
+      {name.slice(comma + 2)}
+    </>
+  );
+}
 
 function QuestsPage({ state, me, now, doAct }: {
   state: GameState; me: Player; now: number; doAct: (p: ActPayload) => void;
@@ -2428,7 +2455,7 @@ function QuestsPage({ state, me, now, doAct }: {
 
       {quest && (
         <section className="panel panel-gold p-3 text-center sm:p-4" aria-label="משימה פעילה">
-          <div className="mb-2 text-lg font-extrabold">משימה פעילה: {quest.siteName}</div>
+          <div className="mb-2 text-lg font-extrabold"><SiteNameWithCommaBreak prefix="משימה פעילה: " name={quest.siteName} /></div>
           <QuestScene
             image={QUEST_RESULT_IMAGES[quest.siteId]?.lose[questImageIndex(quest.siteId, quest.enemyName, 0)] ?? QUEST_RESULT_IMAGES[quest.siteId]?.lose[0] ?? QUEST_MAP_IMAGE}
             alt={`קרב נגד ${quest.enemyName} ב${quest.siteName}`}
@@ -2461,7 +2488,7 @@ function QuestsPage({ state, me, now, doAct }: {
         ) : (
           <div className="mt-1 space-y-2 text-sm">
             <p className="text-[#b8a888]">
-              כל מסע פותח מפת משימות חדשה עם יצורים חדשים: מסע 15 פותח את מפת הברברים, הנשר, תנין האגם ואיש המערות,
+              כל מסע פותח מפת משימות חדשה עם יצורים חדשים: מסע 15 פותח את מפת הברברים, הנשר, אגם הג'ונגל ואיש המערות,
               ומסע 30 פותח את מפת ספינקס המדבר, מערת הקרח, טירת הרוחות ודרקון הלבה.
               משימות מסע נותנות +5% זהב בממוצע ביחס למשימה רגילה באותה רמה
               (רמה 15: כ־30,651 · רמה 16: כ־45,978 · רמה 17: כ־68,968), בתוספת אודם וחפץ בניצחון.
@@ -2525,7 +2552,7 @@ function QuestsPage({ state, me, now, doAct }: {
               ככל שהמקום קשה יותר, השלל גדול יותר בהרבה:{" "}
               {selectedMap.sites.map((s, i) => (
                 <span key={s.id}>
-                  {i > 0 && " · "}{s.name} ({s.difficultyLabel}) שלל <span dir="ltr">×{s.loot}</span>
+                  {i > 0 && " · "}{s.name} ({s.difficultyLabel}) שלל <span dir="ltr">×{s.loot}</span>, כ־{fmt(avgQuestGold(me.level) * s.loot * expeditionGoldFactor)} זהב{s.loot > 1 ? ` ועוד ${Math.floor((s.loot - 1) * 2)} אבני אודם` : ""}
                 </span>
               ))}
               , כולל יותר אבני אודם, מאנה וחפץ טוב יותר.
@@ -2549,12 +2576,9 @@ function QuestsPage({ state, me, now, doAct }: {
                       : `התחל משימה ב${site.name}, דרגת קושי ${site.difficultyLabel}, שלל פי ${site.loot}`}
                     disabled={blocked}
                     onClick={() => doAct({ type: "startQuest", siteId: site.id })}
-                    className="group absolute flex h-[18%] w-[24%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-end rounded-xl outline-none transition focus-visible:ring-4 focus-visible:ring-[#ffe58a] enabled:hover:bg-[#ffe58a]/15 enabled:active:bg-[#ffe58a]/25 disabled:cursor-not-allowed"
+                    className="group absolute flex h-[18%] w-[24%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-end rounded-xl outline-none transition focus-visible:ring-4 focus-visible:ring-[#ffe58a] enabled:cursor-pointer enabled:hover:bg-[#ffe58a]/15 enabled:hover:ring-2 enabled:hover:ring-[#ffe58a]/70 enabled:active:bg-[#ffe58a]/25 disabled:cursor-not-allowed"
                     style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
                   >
-                    {selectedMap.id === "expedition15" && !selectedMapLocked && (
-                      <span aria-hidden="true" className="pointer-events-none mb-1 block h-3.5 w-3.5 rotate-45 rounded-[3px] border border-[#ffe58a] bg-[radial-gradient(circle_at_35%_30%,#fff6c9,#d4af37_60%,#7a5a12)] shadow-[0_0_12px_rgba(255,213,79,0.95)]" />
-                    )}
                     <span className={`pointer-events-none translate-y-1/2 whitespace-nowrap rounded-md border px-1.5 py-0.5 text-[10px] font-extrabold shadow-[0_2px_8px_rgba(0,0,0,0.7)] sm:text-xs ${blocked ? "border-[#8a6a2f]/70 bg-black/60 text-[#b8a888]" : "border-[#ffe58a] bg-black/75 text-[#ffe58a] group-hover:bg-black/90"}`}>
                       {site.difficultyLabel} · שלל <span dir="ltr">×{site.loot}</span>
                     </span>
@@ -2579,37 +2603,6 @@ function QuestsPage({ state, me, now, doAct }: {
         )}
       </section>
 
-      <div className="grid gap-3 sm:grid-cols-2">
-        {(selectedMap?.sites ?? []).map((site) => (
-          <article key={site.id} className="panel p-4">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <h3 className="font-extrabold text-[#ffe58a]">{site.name}</h3>
-                <p className="text-sm text-[#b8a888]">{site.desc}</p>
-              </div>
-              <span className="chip shrink-0 px-2.5 py-1 text-xs font-bold">
-                {site.difficultyLabel} · שלל <span dir="ltr">×{site.loot}</span>
-              </span>
-            </div>
-            <div className="mt-2 text-xs text-[#b8a888]">פרס זהב ממוצע בניצחון: כ־{fmt(avgQuestGold(me.level) * site.loot * expeditionGoldFactor)} זהב{site.loot > 1 ? `, ועוד ${Math.floor((site.loot - 1) * 2)} אבני אודם` : ""}</div>
-            <button
-              type="button" className="btn-gold mt-3 w-full py-3.5 text-base"
-              aria-label={selectedMapLocked ? `${site.name} נעול עד השלמת מסע רמה ${selectedMap?.expedition}` : `צא למשימה ב${site.name}`}
-              disabled={selectedMapLocked || quest !== null || me.questPoints < 25 || me.hp <= 1 || now - me.lastAttackAt < 5 * 60_000}
-              onClick={() => doAct({ type: "startQuest", siteId: site.id })}
-            >
-              {selectedMapLocked
-                ? `🔒 נפתח אחרי מסע רמה ${selectedMap?.expedition}`
-                : quest ? "משימה פעילה…" : me.questPoints < 25 ? "חסרות נקודות משימה" : (
-                  <>
-                    <span className="block">התחל משימה ב{site.name}</span>
-                    <span className="block">25 נקודות משימה</span>
-                  </>
-                )}
-            </button>
-          </article>
-        ))}
-      </div>
       <p className="text-center text-xs text-[#b8a888]">במשימה מוצלחת מתקבל גם חפץ בשווי כ־30% ממשימה ממוצעת. לעיתים נדירות נופל חפץ מיוחד זהוב!</p>
     </div>
   );
@@ -3104,15 +3097,31 @@ function RoyalPage({ state, me, now, doAct }: {
 }) {
   const premium = me.premiumUntil > now;
   const [confirmAccount, setConfirmAccount] = useState<"amigo" | "tiger" | null>(null);
+  // Live season-end timer (ticks every second with `now`): days/hours/minutes/seconds.
+  const seasonRemainMs = Math.max(0, state.seasonEndsAt - now);
+  const seasonTimerUnits = [
+    { value: String(Math.floor(seasonRemainMs / DAY)), label: "ימים" },
+    { value: String(Math.floor((seasonRemainMs % DAY) / HOUR)).padStart(2, "0"), label: "שעות" },
+    { value: String(Math.floor((seasonRemainMs % HOUR) / 60_000)).padStart(2, "0"), label: "דקות" },
+    { value: String(Math.floor((seasonRemainMs % 60_000) / 1000)).padStart(2, "0"), label: "שניות" },
+  ];
   return (
     <div className="space-y-4">
       <section className="panel panel-gold overflow-hidden">
-        <div className="p-4">
-          <h2 className="flex items-center gap-2 text-xl font-extrabold text-[#ffe58a]"><Crown className="h-6 w-6" /> היכל המלוכה</h2>
-          <p className="mt-1 text-sm text-[#b8a888]">
-            עונה {state.season} · נותרו {countdown(state.seasonEndsAt - now)} לסוף העונה.
-            בתחילת עונה כולם מתחילים מרמה 1, ובסופה 4 החזקים לפי כוח כללי נכנסים להיכל התהילה.
-          </p>
+        <div className="p-4 text-center sm:p-5">
+          <h2>
+            <img src={ROYAL_TITLE_IMAGE} alt="היכל המלוכה" className="mx-auto w-full max-w-[560px] object-contain drop-shadow-[0_6px_18px_rgba(0,0,0,0.75)]" draggable={false} />
+          </h2>
+          <p className="mt-2 text-sm font-bold text-[#ffe58a]">סוף עונה {state.season} בעוד</p>
+          <div className="season-timer" role="timer"
+            aria-label={`סוף עונה ${state.season} בעוד ${seasonTimerUnits[0]?.value} ימים, ${seasonTimerUnits[1]?.value} שעות, ${seasonTimerUnits[2]?.value} דקות ו־${seasonTimerUnits[3]?.value} שניות`}>
+            {seasonTimerUnits.map((unit) => (
+              <span key={unit.label} className="season-timer-unit">
+                <b className="season-timer-value tabular-nums" dir="ltr">{unit.value}</b>
+                <span className="season-timer-label">{unit.label}</span>
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -3503,17 +3512,22 @@ function RankingPage({ state, me, now, doAct }: {
               .map((c, i) => {
                 const leader = state.players.find((pl) => pl.id === c.leaderId) ?? null;
                 const leaderName = leader?.name ?? "—";
-                const nameLineLen = c.name.length + leaderName.length + (me.clanId === c.id ? 12 : 0);
-                const clanTextCls = nameLineLen > 26 ? "text-[11.5px]" : nameLineLen > 22 ? "text-[13px]" : "text-[15px]";
-                const leaderTextCls = nameLineLen > 26 ? "text-[10.5px]" : nameLineLen > 22 ? "text-[11.5px]" : "text-[13px]";
+                const clanTextCls = c.name.length > 22 ? "text-[11.5px]" : c.name.length > 17 ? "text-[13px]" : "text-[15px]";
+                const leaderTextCls = leaderName.length > 22 ? "text-[10.5px]" : leaderName.length > 17 ? "text-[11.5px]" : "text-[13px]";
                 return (
                 <li key={c.id} className={`rank-row grid-cols-[2.5rem_1fr_auto] ${me.clanId === c.id ? "rank-row-me" : ""}`}>
                   <RankBadge rank={i + 1} />
                   <span className="min-w-0">
-                    <span className="flex flex-wrap items-baseline gap-x-1">
-                      <button type="button" aria-label={`פרופיל מסדר ${c.name}`}
-                        className={`rank-name-link shrink-0 whitespace-nowrap ${clanTextCls} font-extrabold leading-snug text-[#c084fc] [text-shadow:0_1px_5px_rgba(168,85,247,0.45)]`}
-                        onClick={() => openClanProfile(c.id)}>{c.name}</button>
+                    {/* Leader name always sits on its own line under
+                        the clan name, in both clan rankings (Raviv,
+                        2026-12-25). */}
+                    <span className="flex flex-col items-start">
+                      <span className="flex flex-wrap items-baseline gap-x-1">
+                        <button type="button" aria-label={`פרופיל מסדר ${c.name}`}
+                          className={`rank-name-link shrink-0 whitespace-nowrap ${clanTextCls} font-extrabold leading-snug text-[#c084fc] [text-shadow:0_1px_5px_rgba(168,85,247,0.45)]`}
+                          onClick={() => openClanProfile(c.id)}>{c.name}</button>
+                        {me.clanId === c.id && <span className="text-[11px] font-bold text-[#ffe58a]">(המסדר שלך)</span>}
+                      </span>
                       <span className={`${leaderTextCls} shrink-0 whitespace-nowrap font-bold leading-snug text-[#fb7185]`}>
                         מנהיג:{" "}
                         {leader && canViewCard(leader) ? (
@@ -3522,16 +3536,19 @@ function RankingPage({ state, me, now, doAct }: {
                             onClick={() => openPlayerCard(leader)}>{leaderName}</button>
                         ) : leaderName}
                       </span>
-                      {me.clanId === c.id && <span className="text-[11px] font-bold text-[#ffe58a]">(המסדר שלך)</span>}
                     </span>
                     <span className="mt-0.5 flex flex-nowrap items-center gap-x-1 whitespace-nowrap text-[11.5px] text-[#cbbfa3]">
                       <span>{c.memberIds.length} חברים · עזרה {c.helpPercent}% · דמי כניסה {fmt(c.entryFee)}</span>
                       <span role="img" aria-label="זהב" className="text-[13px] leading-none">💰</span>
                     </span>
                   </span>
-                  <span className="flex items-baseline gap-1.5 whitespace-nowrap">
+                  {/* Clan power sits high in the row, clear of the
+                      details line below it, with a wide gap between
+                      "כוח" and the number so bigger numbers have room
+                      to grow (Raviv, 2026-12-25). */}
+                  <span className="flex items-baseline gap-5 self-start whitespace-nowrap pt-0.5">
                     <span className="text-[15px] font-extrabold text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.9)]">כוח</span>
-                    <span className="text-[20px] font-extrabold leading-none text-[#f59e0b] [text-shadow:0_1px_6px_rgba(245,158,11,0.45)]">{fmt(clanPower(state, c))}</span>
+                    <span className="text-[20px] font-extrabold leading-none tabular-nums text-[#f59e0b] [text-shadow:0_1px_6px_rgba(245,158,11,0.45)]">{fmt(clanPower(state, c))}</span>
                   </span>
                 </li>
                 );
@@ -3608,7 +3625,7 @@ function RankingPage({ state, me, now, doAct }: {
         </ul>
       </section>
       )}
-      <p className="text-center text-xs text-[#b8a888]">אפשר לתקוף רק 2 שחקנים בשעה, ואת אותו שחקן פעם אחת ב־12 שעות. אי אפשר לתקוף חבר מסדר, שחקן בלתי נראה, או שחקן בהגנת מתחילים (אפשר לתקוף אחרי 3 משימות מוצלחות, בלי הגנת 24 שעות). ליד כל שחקן שאי אפשר לתקוף כתובה הסיבה והזמן שנותר. שחקן במסע אפשר לתקוף, והוא לא תוקף בחזרה עד סיום או ביטול המסע.</p>
+      <p className="text-center text-xs text-[#b8a888]">אפשר לתקוף רק 2 שחקנים בשעה, ואת אותו שחקן פעם אחת ב־12 שעות. אי אפשר לתקוף חבר מסדר, שחקן בלתי נראה, או שחקן בהגנת מתחילים (אפשר לתקוף אחרי 3 משימות מוצלחות). ליד כל שחקן שאי אפשר לתקוף כתובה הסיבה והזמן שנותר. שחקן במסע אפשר לתקוף, והוא לא תוקף בחזרה עד סיום או ביטול המסע.</p>
 
       {card && (
         <Modal title={`כרטיס שחקן · ${card.name}`} onClose={() => { setCard(null); setCardItem(null); }}>

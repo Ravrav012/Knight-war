@@ -82,17 +82,17 @@ export const QUEST_MAPS: QuestMap[] = [
     sites: [
       { id: "barbarian", name: "מחנה הברברים", desc: "ברברים עם גרזנים שומרים על מחנה הלפידים ביער.", difficulty: 0.88, loot: 0.8, difficultyLabel: "קל", enemies: ["חבורת הברברים", "מנהיג הברברים", "ברברי עם גרזן כפול"] },
       { id: "eagle", name: "קן הנשר", desc: "נשר ענק מגן על הקן שלו בראש העץ הגדול.", difficulty: 1.02, loot: 1.1, difficultyLabel: "רגיל", enemies: ["הנשר הענק", "נשר הצוקים", "מלך השמיים"] },
-      { id: "crocodile", name: "אגם התנין", desc: "תנין עצום רובץ במי האגם ומחכה לטרף.", difficulty: 1.3, loot: 1.85, difficultyLabel: "קשה", enemies: ["תנין האגם", "התנין העתיק", "מלך הביצה"] },
-      { id: "caveman", name: "מערת איש המערות", desc: "איש מערות חזק עם אלה מאבן גר במערה בהרים.", difficulty: 1.58, loot: 2.8, difficultyLabel: "מסוכן", enemies: ["איש המערות", "ענק המערה", "צייד הממותות"] },
+      { id: "crocodile", name: "אגם הג'ונגל", desc: "באגם ובג'ונגל שמסביבו חיים תנין עצום, זיקית ענקית, אורנג אוטן, פנתר שחור, צמח טורף ענק, נחש אנקונדה ענק וצפרדע ענקית רעילה.", difficulty: 1.3, loot: 1.85, difficultyLabel: "קשה", enemies: ["תנין האגם", "התנין העתיק", "הזיקית הענקית", "זיקית הצבעים", "האורנג אוטן", "אורנג אוטן הג'ונגל", "הפנתר השחור", "פנתר הג'ונגל", "הצמח הטורף הענק", "צמח הטורף הדו־ראשי", "נחש האנקונדה הענק", "אנקונדת האגם", "הצפרדע הענקית הרעילה", "צפרדע הרעל של האגם"] },
+      { id: "caveman", name: "מערת איש המערות, הממותה והטרול", desc: "איש מערות עם אלה מאבן, ממותה ענקית וטרול אבן גרים במערה בהרים.", difficulty: 1.58, loot: 2.8, difficultyLabel: "מסוכן", enemies: ["איש המערות", "הממותה", "הטרול"] },
     ],
   },
   {
     id: "expedition30", name: "מפת מסע רמה 30", expedition: 30,
     sites: [
-      { id: "sphinx", name: "ספינקס המדבר", desc: "ספינקס אבן עתיק שומר על מקדש החולות.", difficulty: 0.95, loot: 1.0, difficultyLabel: "קל", enemies: ["ספינקס המדבר", "שומר הפירמידה", "הספינקס העתיק"] },
-      { id: "icecave", name: "מערת הקרח", desc: "יטי קרח ענק גר במערת גבישי הקרח הכחולים.", difficulty: 1.15, loot: 1.6, difficultyLabel: "רגיל", enemies: ["יטי הקרח", "ענק מערת הקרח", "שומר הגבישים"] },
-      { id: "ghostcastle", name: "טירת הרוחות", desc: "אביר רוח רודף את טירת הרוחות הסגולה.", difficulty: 1.4, loot: 2.5, difficultyLabel: "קשה", enemies: ["אביר הרוח", "רוח הטירה", "מלך הרוחות"] },
-      { id: "lavadragon", name: "הר הגעש של דרקון הלבה", desc: "דרקון לבה אדום שוכן על הר הגעש הבוער.", difficulty: 1.7, loot: 3.6, difficultyLabel: "מסוכן", enemies: ["דרקון הלבה", "דרקון הר הגעש", "מלך האש"] },
+      { id: "sphinx", name: "ספינקס המדבר", desc: "ספינקס אבן עתיק, עקרב חול ענק ונחש קוברה מלכותי שומרים על מקדש החולות.", difficulty: 0.95, loot: 1.0, difficultyLabel: "קל", enemies: ["ספינקס המדבר", "הספינקס העתיק", "עקרב החול הענק", "עקרב הפירמידות", "נחש הקוברה המלכותי", "קוברת הפרעונים"] },
+      { id: "icecave", name: "מערת הקרח", desc: "יטי קרח ענק, ינשוף סופות קפוא ודוב קוטב משוריין קרח גרים במערת גבישי הקרח הכחולים.", difficulty: 1.15, loot: 1.6, difficultyLabel: "רגיל", enemies: ["יטי הקרח", "ענק מערת הקרח", "ינשוף הסופות הקפוא", "ינשוף הקרח", "דוב הקוטב משוריין הקרח", "דוב הקרח"] },
+      { id: "ghostcastle", name: "טירת הרוחות", desc: "אביר רוח, דחליל דלעת מקולל וגרגויל אבן מכונף רודפים את טירת הרוחות הסגולה.", difficulty: 1.4, loot: 2.5, difficultyLabel: "קשה", enemies: ["אביר הרוח", "מלך הרוחות", "דחליל דלעת מקולל", "דחליל דלעת מקולל", "גרגויל האבן המכונף", "גרגויל הטירה"] },
+      { id: "lavadragon", name: "הר הגעש של דרקון הלבה", desc: "דרקון לבה אדום, גולם לבה וסלעים וסלמנדרת אש ענקית שוכנים על הר הגעש הבוער.", difficulty: 1.7, loot: 3.6, difficultyLabel: "מסוכן", enemies: ["דרקון הלבה", "דרקון הר הגעש", "גולם הלבה והסלעים", "גולם הר הגעש", "סלמנדרת האש הענקית", "סלמנדרת הר הגעש"] },
     ],
   },
 ];
@@ -106,14 +106,14 @@ export const QUEST_IMAGE_VARIANTS: Record<string, { win: number; lose: number }>
   jungle: { win: 6, lose: 6 },
   dragon: { win: 1, lose: 2 },
   octopus: { win: 6, lose: 6 },
-  barbarian: { win: 1, lose: 1 },
-  eagle: { win: 1, lose: 1 },
-  crocodile: { win: 1, lose: 1 },
-  caveman: { win: 1, lose: 1 },
-  sphinx: { win: 1, lose: 1 },
-  icecave: { win: 1, lose: 1 },
-  ghostcastle: { win: 1, lose: 1 },
-  lavadragon: { win: 1, lose: 1 },
+  barbarian: { win: 2, lose: 2 },
+  eagle: { win: 2, lose: 2 },
+  crocodile: { win: 14, lose: 14 },
+  caveman: { win: 6, lose: 6 },
+  sphinx: { win: 6, lose: 6 },
+  icecave: { win: 6, lose: 6 },
+  ghostcastle: { win: 6, lose: 6 },
+  lavadragon: { win: 6, lose: 6 },
 };
 
 export interface Enchant {
